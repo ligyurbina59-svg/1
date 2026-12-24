@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#060a12">
+<title>MN24 Cloud Membership · Planet Earth</title>
+<style>
+:root{
+  --bg:#060a12;--panel:#0c121c;--card:#121a28;--line:#1c283a;
+  --accent:#00e5ff;--accent2:#6c5ce7;--green:#00e676;--warn:#ffc107;--danger:#ff5252;
+  --text:#eaf0f8;--muted:#8a9bb0;--radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45}
+header{padding:16px 16px 8px;background:linear-gradient(180deg,#0d1524,var(--bg));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 0 22px rgba(0,229,255,.35)}
+.brand h1{font-size:1.05rem;letter-spacing:.4px}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
+.globe{margin-top:12px;padding:14px;border-radius:var(--radius);border:1px solid var(--line);
+  background:radial-gradient(circle at 30% 30%,rgba(0,229,255,.14),transparent 50%),
+             radial-gradient(circle at 80% 70%,rgba(108,92,231,.12),transparent 45%),var(--panel)}
+.globe h2{font-size:1.15rem;margin-bottom:4px;background:linear-gradient(90deg,var(--accent),#fff 55%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.globe p{color:var(--muted);font-size:.84rem}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.nav button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 13px;border-radius:999px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.nav button.active{background:rgba(0,229,255,.14);border-color:var(--accent);color:var(--accent)}
+main{padding:12px 16px 100px;max-width:960px;margin:0 auto}
+.panel{display:none;animation:fade .22s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .icon{font-size:1.55rem;margin-bottom:6px}
+.card strong{display:block;font-size:.9rem;margin-bottom:3px}
+.card small{color:var(--muted);font-size:.74rem}
+.st{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:6px;margin-top:8px;font-weight:600}
+.st-ok{background:rgba(0,230,118,.12);color:var(--green)}
+.st-sim{background:rgba(255,193,7,.14);color:var(--warn)}
+.st-prop{background:rgba(138,155,176,.14);color:var(--muted)}
+.st-cloud{background:rgba(0,229,255,.12);color:var(--accent)}
+.section{font-size:.95rem;margin:16px 0 10px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.note{background:rgba(255,193,7,.07);border:1px solid rgba(255,193,7,.22);border-radius:10px;padding:10px 12px;font-size:.8rem;color:var(--warn);margin:12px 0}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;position:relative}
+.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(0,229,255,.25)}
+.plan h3{font-size:1.05rem;margin-bottom:4px}
+.plan .price{font-size:1.4rem;font-weight:700;color:var(--accent);margin:6px 0}
+.plan ul{list-style:none;margin:10px 0;font-size:.84rem;color:var(--muted)}
+.plan ul li{padding:3px 0;padding-left:18px;position:relative}
+.plan ul li:before{content:"✓";position:absolute;left:0;color:var(--green)}
+.plan button{width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#001018}
+.plan button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.badge{position:absolute;top:12px;right:12px;font-size:.65rem;background:var(--accent);color:#001018;padding:3px 8px;border-radius:6px;font-weight:700}
+.cloud-bar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;font-size:.85rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot.off{background:var(--muted);box-shadow:none}
+.list{list-style:none}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:8px;font-size:.8rem;cursor:pointer}
+.btn.primary{background:rgba(0,229,255,.14);border-color:var(--accent);color:var(--accent)}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(6,10,18,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;font-size:.7rem;color:var(--muted);text-align:center}
+.member-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,255,.12);border:1px solid var(--accent);color:var(--accent);padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">MN24</div>
+    <div>
+      <h1>Cloud Membership</h1>
+      <small>Planeta Tierra · Apps · Games · Software · OS · Nube</small>
+    </div>
+  </div>
+  <div class="globe">
+    <h2>🌍 Anclado a la nube · Todo el planeta</h2>
+    <p>Membresías digitales para crear, ejecutar y sincronizar apps, videojuegos, software y sistemas operativos desde cualquier dispositivo.</p>
+    <div class="member-pill" id="memberPill">Plan actual: <span id="planName">Free</span></div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-v="home" class="active">Inicio</button>
+    <button data-v="plans">Membresías</button>
+    <button data-v="catalog">Catálogo</button>
+    <button data-v="cloud">Nube</button>
+    <button data-v="os">Sistemas</button>
+    <button data-v="games">Juegos</button>
+    <button data-v="status">Estado</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="panel active">
+    <div class="cloud-bar">
+      <div class="dot" id="cloudDot"></div>
+      <div>
+        <strong id="cloudLabel">Nube simulada · Local</strong><br>
+        <span style="color:var(--muted);font-size:.78rem" id="cloudSub">Sin servidor real. Datos en este dispositivo.</span>
+      </div>
+    </div>
+
+    <div class="section">🚀 Qué puedes hacer</div>
+    <div class="grid">
+      <div class="card" data-go="plans"><div class="icon">💎</div><strong>Membresías</strong><small>Free · Pro · Studio · Enterprise</small><span class="st st-sim">SIMULADO</span></div>
+      <div class="card" data-go="catalog"><div class="icon">📱</div><strong>Apps & Software</strong><small>Builder · Mobility · Comms</small><span class="st st-ok">LOCAL</span></div>
+      <div class="card" data-go="games"><div class="icon">🎮</div><strong>Videojuegos</strong><small>Nordic · Cowboy · Sagas</small><span class="st st-ok">LOCAL</span></div>
+      <div class="card" data-go="os"><div class="icon">🖥️</div><strong>Sistemas OS</strong><small>E-Sports · Wear · Multi-device</small><span class="st st-sim">SIMULADO</span></div>
+      <div class="card" data-go="cloud"><div class="icon">☁️</div><strong>Cloud Sync</strong><small>Proyectos · Guardados</small><span class="st st-prop">PROPUESTO</span></div>
+      <div class="card" data-go="status"><div class="icon">📊</div><strong>Estado global</strong><small>Roadmap · Límites</small><span class="st st-prop">ROADMAP</span></div>
+    </div>
+
+    <div class="note">
+      Este hub es un prototipo offline-first. Las membresías, la sincronización en la nube y los pagos son <strong>simulados</strong>.
+      No se procesan cobros reales ni se conecta a servidores de producción.
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" class="panel">
+    <div class="section">💎 Membresías MN24 Cloud</div>
+    <div class="plan" id="plan-free">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>1 proyecto local</li>
+        <li>Catálogo de demos</li>
+        <li>Sin sincronización cloud</li>
+        <li>Marca de agua en exports</li>
+      </ul>
+      <button class="ghost" onclick="setPlan('Free')">Activar Free</button>
+    </div>
+    <div class="plan featured" id="plan-pro">
+      <span class="badge">POPULAR</span>
+      <h3>Pro</h3>
+      <div class="price">$9 / mes</div>
+      <ul>
+        <li>Hasta 10 proyectos</li>
+        <li>Cloud sync simulado</li>
+        <li>Export sin marca</li>
+        <li>Acceso a Game Studio</li>
+        <li>Soporte prioritario (simulado)</li>
+      </ul>
+      <button onclick="setPlan('Pro')">Activar Pro (demo)</button>
+    </div>
+    <div class="plan" id="plan-studio">
+      <h3>Studio</h3>
+      <div class="price">$29 / mes</div>
+      <ul>
+        <li>Proyectos ilimitados (local)</li>
+        <li>Multi-dispositivo</li>
+        <li>OS modules + Wear</li>
+        <li>Agentes IA simulados</li>
+        <li>API keys de prueba</li>
+      </ul>
+      <button class="ghost" onclick="setPlan('Studio')">Activar Studio (demo)</button>
+    </div>
+    <div class="plan" id="plan-enterprise">
+      <h3>Enterprise</h3>
+      <div class="price">Custom</div>
+      <ul>
+        <li>SSO · RBAC · Auditoría</li>
+        <li>Cloud privada / VPC</li>
+        <li>SLA y compliance</li>
+        <li>Integraciones on-premise</li>
+      </ul>
+      <button class="ghost" onclick="setPlan('Enterprise')">Contactar (demo)</button>
+    </div>
+    <div class="note">Los botones solo cambian el plan localmente. No hay pasarela de pago ni facturación real.</div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog" class="panel">
+    <div class="section">📱 Apps & Software</div>
+    <ul class="list" id="appList"></ul>
+  </section>
+
+  <!-- CLOUD -->
+  <section id="cloud" class="panel">
+    <div class="section">☁️ Nube · Sync · Almacenamiento</div>
+    <div class="cloud-bar">
+      <div class="dot" id="cloudDot2"></div>
+      <div>
+        <strong>Estado de sincronización</strong><br>
+        <span style="color:var(--muted);font-size:.78rem" id="syncMsg">Todo local. Activa un plan Pro/Studio para simular sync.</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="simSync()">Simular sync ahora</button>
+      <button class="btn" onclick="clearCloud()">Borrar datos locales</button>
+    </div>
+    <div class="section">Últimos eventos cloud (demo)</div>
+    <ul class="list" id="cloudLog"></ul>
+    <div class="note">Para nube real se necesita backend (FastAPI + PostgreSQL + almacenamiento objeto) y autenticación. Aquí todo es localStorage.</div>
+  </section>
+
+  <!-- OS -->
+  <section id="os" class="panel">
+    <div class="section">🖥️ Sistemas operativos & shells</div>
+    <div class="grid">
+      <div class="card"><div class="icon">🕹️</div><strong>E-Sports OS</strong><small>Dashboard torneos · stats</small><span class="st st-ok">HTML/APK</span></div>
+      <div class="card"><div class="icon">⌚</div><strong>Wear OS Matrix</strong><small>Smartwatch companion</small><span class="st st-ok">HTML/APK</span></div>
+      <div class="card"><div class="icon">📺</div><strong>Play Surface</strong><small>Phone · TV · Gamepad</small><span class="st st-ok">HTML/APK</span></div>
+      <div class="card"><div class="icon">🌐</div><strong>MN24 Universal OS</strong><small>Shell multi-app</small><span class="st st-sim">SIMULADO</span></div>
+      <div class="card"><div class="icon">☁️</div><strong>Cloud Workspace</strong><small>Linux remoto (propuesto)</small><span class="st st-prop">PROPUESTO</span></div>
+      <div class="card"><div class="icon">🔧</div><strong>Termux Bridge</strong><small>Android · CLI</small><span class="st st-sim">SIMULADO</span></div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="panel">
+    <div class="section">🎮 Videojuegos del ecosistema</div>
+    <ul class="list">
+      <li><span><strong>Nordic Forest Conquerors</strong><br><small style="color:var(--muted)">Age 560 · Mitología</small></span><span class="st st-ok">LOCAL</span></li>
+      <li><span><strong>Cowboy Battles Easterns</strong><br><small style="color:var(--muted)">Western · 5D/7D</small></span><span class="st st-ok">LOCAL</span></li>
+      <li><span><strong>Saga Marca de Ceniza</strong><br><small style="color:var(--muted)">Dark fantasy</small></span><span class="st st-ok">LOCAL</span></li>
+      <li><span><strong>STORMRUNNER / Ragnarök</strong><br><small style="color:var(--muted)">Acción · Trueno</small></span><span class="st st-ok">LOCAL</span></li>
+      <li><span><strong>Nuclear Ruins / Hexfront</strong><br><small style="color:var(--muted)">Apocalipsis · Brujería</small></span><span class="st st-ok">LOCAL</span></li>
+    </ul>
+    <div class="note">Los juegos existen como prototipos HTML/APK anteriores. Aquí se listan para el catálogo de membresía.</div>
+  </section>
+
+  <!-- STATUS -->
+  <section id="status" class="panel">
+    <div class="section">📊 Estado · Planeta Tierra</div>
+    <ul class="list">
+      <li><span>Membresías (UI + localStorage)</span><span class="st st-sim">SIMULADO</span></li>
+      <li><span>Catálogo apps / games / OS</span><span class="st st-ok">LOCAL</span></li>
+      <li><span>Cloud sync real</span><span class="st st-prop">PENDIENTE</span></li>
+      <li><span>Pagos (Stripe / SINPE / etc.)</span><span class="st st-prop">PENDIENTE</span></li>
+      <li><span>Backend multi-tenant</span><span class="st st-prop">PENDIENTE</span></li>
+      <li><span>Despliegue global (multi-región)</span><span class="st st-prop">PENDIENTE</span></li>
+    </ul>
+    <div class="note">
+      Principio MN24: IDEA → SPEC → BUILD → TEST → REVIEW → DEPLOY.<br>
+      Este producto ancla el ecosistema a la nube de forma conceptual. La infraestructura real requiere servidores, identidad y facturación verificados.
+    </div>
+  </section>
+</main>
+
+<footer>
+  MN24 LABS · From Earth · Remote · AI · Prototipo local · Sin cobros reales
+</footer>
+
+<script>
+const KEY='mn24_cloud_member_v1';
+const ST=JSON.parse(localStorage.getItem(KEY)||'{"plan":"Free","log":[]}');
+
+const APPS=[
+  {name:'Android24Creator AppBuilder',desc:'Crear apps con IA',st:'LOCAL'},
+  {name:'MN24 Mobility Network',desc:'Alquiler vehículos asset-light',st:'LOCAL'},
+  {name:'MN24 Comms / TeleTransfer',desc:'Mensajería · PTT · archivos',st:'LOCAL'},
+  {name:'MN24 World Map AI',desc:'Mapamundi · GPS · servicios',st:'LOCAL'},
+  {name:'MN24 Babel Global',desc:'Traducción multilingüe',st:'SIM'},
+  {name:'MN24 SmartQueue',desc:'Tickets · filas inteligentes',st:'SIM'},
+  {name:'MN24 Reality Frame',desc:'Cámaras · bitácora',st:'LOCAL'},
+  {name:'MN24 Gamepad Digital',desc:'Mando virtual · remote',st:'LOCAL'}
+];
+
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+
+function show(v){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(v).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if(v==='catalog') renderApps();
+  if(v==='cloud') renderLog();
+  updateCloudUI();
+}
+
+document.getElementById('nav').onclick=e=>{
+  const b=e.target.closest('button[data-v]');
+  if(b) show(b.dataset.v);
+};
+document.querySelectorAll('.card[data-go]').forEach(c=>c.onclick=()=>show(c.dataset.go));
+
+function setPlan(p){
+  ST.plan=p;
+  save();
+  document.getElementById('planName').textContent=p;
+  updateCloudUI();
+  log('Plan cambiado a '+p+' (local)');
+  alert('Plan «'+p+'» activado en este dispositivo.\nNo hay cobro real.');
+}
+
+function updateCloudUI(){
+  const pro=ST.plan==='Pro'||ST.plan==='Studio'||ST.plan==='Enterprise';
+  document.getElementById('planName').textContent=ST.plan;
+  document.getElementById('cloudDot').className='dot'+(pro?'':' off');
+  document.getElementById('cloudDot2').className='dot'+(pro?'':' off');
+  document.getElementById('cloudLabel').textContent=pro?'Nube simulada · Plan '+ST.plan:'Nube simulada · Local';
+  document.getElementById('cloudSub').textContent=pro?'Sync demo disponible (localStorage)':'Sin sincronización. Solo este dispositivo.';
+  document.getElementById('syncMsg').textContent=pro?'Listo para simular sincronización.':'Activa Pro/Studio para desbloquear sync demo.';
+}
+
+function log(msg){
+  ST.log.unshift({t:new Date().toLocaleString('es'),msg});
+  if(ST.log.length>20) ST.log=ST.log.slice(0,20);
+  save();
+}
+
+function simSync(){
+  if(ST.plan==='Free'){
+    alert('Necesitas plan Pro o superior (demo) para simular sync.');
+    return;
+  }
+  log('Sync completado · '+ST.plan+' · '+new Date().toLocaleTimeString('es'));
+  renderLog();
+  alert('Sincronización simulada OK.\nDatos siguen en este dispositivo.');
+}
+
+function clearCloud(){
+  if(!confirm('¿Borrar plan y log locales?')) return;
+  ST.plan='Free'; ST.log=[];
+  save();
+  updateCloudUI();
+  renderLog();
+  document.getElementById('planName').textContent='Free';
+}
+
+function renderApps(){
+  const ul=document.getElementById('appList');
+  ul.innerHTML=APPS.map(a=>`<li><span><strong>${a.name}</strong><br><small style="color:var(--muted)">${a.desc}</small></span>
+    <span class="st ${a.st==='LOCAL'?'st-ok':a.st==='SIM'?'st-sim':'st-prop'}">${a.st}</span></li>`).join('');
+}
+
+function renderLog(){
+  const ul=document.getElementById('cloudLog');
+  if(!ST.log.length){ul.innerHTML='<li style="color:var(--muted)">Sin eventos todavía.</li>';return}
+  ul.innerHTML=ST.log.map(e=>`<li><span>${e.msg}<br><small style="color:var(--muted)">${e.t}</small></span></li>`).join('');
+}
+
+// init
+document.getElementById('planName').textContent=ST.plan;
+updateCloudUI();
+</script>
+</body>
+</html>

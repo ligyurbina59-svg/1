@@ -1,0 +1,34 @@
+MN24 CLOUD MEMBERSHIP · PLANET EARTH v1.0
+=========================================
+Empresa: MN24 LABS
+Producto: Hub de membresías + catálogo global (apps, juegos, software, OS) anclado a la nube
+
+ARCHIVO PRINCIPAL
+- MN24_CLOUD_MEMBERSHIP_PLANET_v1.0.html  → Appweb completa (abrir en Chrome)
+
+QUÉ INCLUYE
+1. Membresías: Free / Pro / Studio / Enterprise (simuladas, sin pago real)
+2. Catálogo de apps y software del ecosistema MN24
+3. Videojuegos listados (Nordic, Cowboy, Saga, Stormrunner, etc.)
+4. Sistemas / shells: E-Sports OS, Wear, Play Surface, Universal OS
+5. Panel Cloud Sync (localStorage demo)
+6. Tema Planeta Tierra · From Earth · Remote · AI
+
+ESTADO HONESTO
+- UI y lógica local: IMPLEMENTADO
+- Cambio de plan y log de sync: SIMULADO
+- Pagos reales, multi-tenant cloud, SSO: PENDIENTE
+- No se procesan cobros ni se conecta a servidores de producción
+
+CÓMO USAR
+1. Abre el HTML en el navegador (móvil o PC)
+2. Opcional: “Añadir a pantalla de inicio” (PWA)
+3. Para APK: empaqueta con Capacitor o WebView (ver instrucciones AppBuilder anteriores)
+
+PRÓXIMOS PASOS REALES
+- Backend FastAPI + PostgreSQL multi-tenant
+- Pasarela de pago (Stripe / SINPE / etc.)
+- Auth + suscripciones reales
+- Sync multi-dispositivo
+
+Principio: IDEA → SPEC → BUILD → TEST → REVIEW → DEPLOY

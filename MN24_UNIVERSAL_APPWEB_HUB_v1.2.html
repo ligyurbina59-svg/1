@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MN24 Universal · AppWeb Hub</title>
+<style>
+:root{--bg:#050816;--p:#0d1224;--line:#1e2a4a;--c:#818cf8;--g:#34d399;--m:#64748b;--t:#e2e8f0;--w:#fbbf24;--pu:#c084fc;--r:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:13px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100%;max-width:560px;margin:0 auto}
+.hdr{padding:12px 14px;background:linear-gradient(160deg,#151b3a,#050816 75%);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:15px}.brand span{color:var(--c)}
+.brand small{display:block;font-size:9px;color:var(--m);font-weight:500;margin-top:2px}
+.dock{display:flex;gap:3px;overflow-x:auto;padding:7px 8px;border-bottom:1px solid var(--line);background:#0a0f1c;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock button{flex:0 0 auto;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--p);color:var(--t);font-size:10px;font-weight:700}
+.dock button.on{border-color:var(--c);color:var(--c);background:#12183a}
+main{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+h1{margin:0 0 6px;font-size:18px}h2{margin:0 0 8px;font-size:14px;color:var(--c)}
+.muted{color:var(--m);font-size:11px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.card{background:#080c18;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.card:active{border-color:var(--c)}
+.card strong{display:block;font-size:12px}.card .sub{font-size:10px;color:var(--m);margin-top:4px}
+button.btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;margin:4px 0;background:linear-gradient(135deg,#818cf8,#6366f1);color:#fff}
+button.btn.sec{background:#151b33;border:1px solid var(--line);color:var(--t);font-weight:600}
+button.btn.ok{background:linear-gradient(135deg,#34d399,#059669);color:#052e1a}
+button.btn.warn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1408}
+.row{display:flex;gap:6px}.row .btn{flex:1}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.item:last-child{border-bottom:0}
+.tag{font-size:9px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--m)}
+.tag.ok{border-color:var(--g);color:var(--g)}.tag.sim{border-color:var(--w);color:var(--w)}.tag.api{border-color:var(--pu);color:var(--pu)}.tag.off{border-color:var(--r);color:var(--r)}
+.metric{text-align:center;background:#080c18;border:1px solid var(--line);border-radius:12px;padding:10px}
+.metric strong{display:block;font-size:16px;color:var(--c)}.metric span{font-size:9px;color:var(--m)}
+.chat{max-height:180px;overflow:auto;background:#080c18;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.bubble{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:12px;max-width:92%}
+.bubble.user{background:#1e1b4b;margin-left:auto}.bubble.ai{background:#12183a;border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#080c18;color:var(--t);margin:4px 0;font-size:13px}
+.warn{font-size:10px;color:#fde68a;background:#1c1408;border:1px solid #a16207;border-radius:8px;padding:8px;line-height:1.4;margin:8px 0}
+.code{font-size:10px;font-family:ui-monospace,monospace;background:#080c18;border:1px solid var(--line);border-radius:8px;padding:8px;color:#94a3b8;white-space:pre-wrap;overflow-x:auto}
+.cycle{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.cycle span{font-size:9px;padding:4px 8px;border-radius:8px;background:#12183a;border:1px solid var(--line)}
+.cycle span.on{border-color:var(--c);color:var(--c)}
+footer{font-size:9px;text-align:center;color:var(--m);padding:6px;border-top:1px solid var(--line)}
+.listbox{max-height:160px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">MN24 <span>UNIVERSAL</span> · AppWeb Hub<small>From Earth · Remote · AI · Offline-first demo</small></div>
+  </header>
+  <nav class="dock" id="dock"></nav>
+  <main id="main"></main>
+  <footer>MN24 STUDIOS IA · Demo local · Sin backend real · v1.2</footer>
+</div>
+<script>
+const KEY='mn24_universal_hub_v12';
+const VIEWS=[
+  {id:'home',label:'Inicio'},
+  {id:'builder',label:'Builder'},
+  {id:'mobility',label:'Mobility'},
+  {id:'games',label:'Juegos'},
+  {id:'comms',label:'Comms'},
+  {id:'ai',label:'ORION AI'},
+  {id:'status',label:'Estado'}
+];
+const PROJECTS=[
+  {id:'mobility',name:'MN24 Mobility Network',ver:'1.1',status:'sim',desc:'Marketplace de alquiler asset-light, GPS, pagos simulados'},
+  {id:'saga',name:'Saga Marca de Ceniza',ver:'1.0',status:'sim',desc:'Aventura oscura original · combate por turnos'},
+  {id:'esports',name:'MN24 eSports OS',ver:'1.0',status:'sim',desc:'Dashboard de torneos y equipos'},
+  {id:'babel',name:'MN24 Babel Global',ver:'1.0',status:'sim',desc:'Traducción y mensajería multilingüe (demo)'},
+  {id:'wear',name:'WearOS Matrix',ver:'1.0',status:'sim',desc:'Compañero circular · notificaciones locales'},
+  {id:'radio',name:'M-Radio Control',ver:'1.0',status:'sim',desc:'Canales y PTT digital (simulado)'}
+];
+const VEHS=[
+  {id:1,name:'Toyota Corolla 2020',type:'Sedán',price:28,city:'San José'},
+  {id:2,name:'Hyundai Tucson',type:'SUV',price:42,city:'Alajuela'},
+  {id:3,name:'Honda XR150',type:'Moto',price:12,city:'Heredia'},
+  {id:4,name:'Nissan Frontier',type:'Pickup',price:55,city:'Cartago'},
+  {id:5,name:'Kia Rio Hatch',type:'Hatch',price:25,city:'San José'},
+  {id:6,name:'Suzuki Swift',type:'Hatch',price:22,city:'Liberia'}
+];
+const SOCIAL=[
+  {n:'WhatsApp',u:'https://web.whatsapp.com'},
+  {n:'Telegram',u:'https://web.telegram.org'},
+  {n:'Discord',u:'https://discord.com/app'},
+  {n:'Reddit',u:'https://www.reddit.com'},
+  {n:'Instagram',u:'https://www.instagram.com'},
+  {n:'Facebook',u:'https://www.facebook.com'},
+  {n:'TikTok',u:'https://www.tiktok.com'},
+  {n:'Bluesky',u:'https://bsky.app'},
+  {n:'Gmail',u:'https://mail.google.com'},
+  {n:'PayPal',u:'https://www.paypal.com'}
+];
+let ST=load();
+function load(){
+  try{return Object.assign({v:'home',role:'client',bookings:[],ledger:[],chat:[],gpsOn:false,cycle:0},JSON.parse(localStorage.getItem(KEY)||'{}'));}
+  catch(e){return {v:'home',role:'client',bookings:[],ledger:[],chat:[],gpsOn:false,cycle:0};}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(ST));}
+function $(id){return document.getElementById(id);}
+function dock(){
+  const d=$('dock');d.innerHTML='';
+  VIEWS.forEach(v=>{
+    const b=document.createElement('button');
+    b.textContent=v.label;if(ST.v===v.id)b.className='on';
+    b.onclick=()=>{ST.v=v.id;save();render();};
+    d.appendChild(b);
+  });
+}
+function tag(s){return '<span class="tag '+s+'">'+s.toUpperCase()+'</span>';}
+function ledger(type,amount,note){
+  ST.ledger.unshift({t:Date.now(),type,amount,note});
+  if(ST.ledger.length>40)ST.ledger.length=40;
+  save();
+}
+function aiReply(msg){
+  const m=msg.toLowerCase();
+  if(/movil|mobility|alquiler|renta/.test(m))return 'MN24 Mobility es un marketplace asset-light: propietarios publican vehículos, clientes reservan. Pagos y GPS aquí son simulados. Roles: client / owner / driver / admin.';
+  if(/juego|saga|ceniza|viking|nordic|cowboy/.test(m))return 'Los juegos del hub (Saga Marca de Ceniza, referencias nórdicas/cowboy) son prototipos HTML offline. No son clones de IP ajenas. Combate y progresión se guardan en localStorage.';
+  if(/pago|stripe|sinpe|paypal|money/.test(m))return 'Pagos reales (Stripe, SINPE, PayPal) requieren cuentas de comerciante, cumplimiento legal y backend seguro. Este APK solo simula un ledger local.';
+  if(/apk|compilar|android|wear|watch/.test(m))return 'Este paquete es un WebView + HTML offline. Para Wear OS, PWA o firmas de producción necesitas Android Studio / Capacitor y dispositivos reales.';
+  if(/ia|orion|copilot|claude|chatgpt/.test(m))return 'ORION / Shadow IA en este demo responde por reglas locales. Integraciones reales con APIs de IA requieren claves, cuotas y consentimiento.';
+  if(/backend|fastapi|postgres|api/.test(m))return 'El stack objetivo es FastAPI + PostgreSQL/PostGIS + Redis + WebSockets. Este APK no incluye servidor; solo endpoints de referencia en la pestaña Estado.';
+  return 'Soy el asistente local de MN24 Universal Hub. Puedo orientarte sobre Mobility, juegos demo, límites honestos y el ciclo PLAN→VALIDATE→APPROVE→EXECUTE→TEST→AUDIT→RESULT. ¿Qué módulo te interesa?';
+}
+function render(){
+  dock();
+  const m=$('main');m.innerHTML='';
+  if(ST.v==='home'){
+    m.innerHTML=`
+      <div class="panel">
+        <h1>¿Qué quieres construir hoy?</h1>
+        <p class="muted">Hub multi-app offline que reúne Mobility, juegos, comunicaciones y el ciclo de producto MN24. Todo lo marcado SIM es demostración local.</p>
+        <div class="grid" style="margin-top:10px">
+          <div class="card" onclick="ST.v='builder';save();render()"><strong>🛠 Multi App Builder</strong><div class="sub">Proyectos y plantillas</div></div>
+          <div class="card" onclick="ST.v='mobility';save();render()"><strong>🚗 Mobility Network</strong><div class="sub">Alquiler · GPS · ledger</div></div>
+          <div class="card" onclick="ST.v='games';save();render()"><strong>🎮 Juegos demo</strong><div class="sub">Saga · prototipos</div></div>
+          <div class="card" onclick="ST.v='comms';save();render()"><strong>💬 Comms & Social</strong><div class="sub">Launchers · PTT sim</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Métricas locales</h2>
+        <div class="grid3">
+          <div class="metric"><strong>${PROJECTS.length}</strong><span>Proyectos</span></div>
+          <div class="metric"><strong>${ST.bookings.length}</strong><span>Reservas</span></div>
+          <div class="metric"><strong>${ST.ledger.length}</strong><span>Ledger</span></div>
+        </div>
+      </div>
+      <div class="warn">Este APK es un prototipo educativo/offline. No procesa pagos reales, no emite RF, no verifica biometría ni se conecta a backends de producción.</div>
+    `;
+  }
+  else if(ST.v==='builder'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>MN24 Multi App Builder</h2>
+        <p class="muted">Catálogo de módulos del ecosistema. Estado: simulado en este dispositivo.</p>
+        <div class="listbox" id="projList"></div>
+      </div>
+      <div class="panel">
+        <h2>Ciclo de producto</h2>
+        <div class="cycle" id="cycle"></div>
+        <button class="btn sec" id="nextCycle">Avanzar fase (local)</button>
+      </div>
+      <div class="panel">
+        <h2>Nueva idea (local)</h2>
+        <input id="ideaName" placeholder="Nombre del proyecto">
+        <textarea id="ideaDesc" rows="2" placeholder="Descripción breve"></textarea>
+        <button class="btn" id="addIdea">Guardar idea en este dispositivo</button>
+      </div>
+    `;
+    const pl=$('projList');
+    PROJECTS.forEach(p=>{
+      const d=document.createElement('div');d.className='item';
+      d.innerHTML='<div><strong>'+p.name+'</strong><div class="muted">'+p.desc+'</div></div>'+tag(p.status);
+      pl.appendChild(d);
+    });
+    const phases=['IDEA','RESEARCH','SPEC','ARCH','DESIGN','BUILD','TEST','SECURITY','DEPLOY','MONITOR'];
+    const cy=$('cycle');
+    phases.forEach((ph,i)=>{
+      const s=document.createElement('span');s.textContent=ph;
+      if(i===ST.cycle%phases.length)s.className='on';
+      cy.appendChild(s);
+    });
+    $('nextCycle').onclick=()=>{ST.cycle=(ST.cycle+1)%phases.length;save();render();};
+    $('addIdea').onclick=()=>{
+      const n=$('ideaName').value.trim()||'Idea sin nombre';
+      const d=$('ideaDesc').value.trim()||'';
+      PROJECTS.unshift({id:'idea-'+Date.now(),name:n,ver:'0.1',status:'sim',desc:d});
+      ledger('idea',0,'Nueva idea: '+n);
+      save();render();
+    };
+  }
+  else if(ST.v==='mobility'){
+    const total=ST.bookings.reduce((s,b)=>s+(b.total||0),0);
+    m.innerHTML=`
+      <div class="panel">
+        <h2>MN24 Mobility Network</h2>
+        <p class="muted">Marketplace asset-light · roles y reservas locales.</p>
+        <div class="row">
+          <select id="role">
+            <option value="client">Cliente</option>
+            <option value="owner">Propietario</option>
+            <option value="driver">Conductor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="grid3" style="margin-top:8px">
+          <div class="metric"><strong>${ST.bookings.length}</strong><span>Reservas</span></div>
+          <div class="metric"><strong>$${total}</strong><span>Volumen sim</span></div>
+          <div class="metric"><strong>${ST.gpsOn?'ON':'OFF'}</strong><span>GPS demo</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Vehículos demo</h2>
+        <div id="vehList"></div>
+      </div>
+      <div class="panel">
+        <h2>Acciones</h2>
+        <div class="row">
+          <button class="btn sec" id="gpsBtn">${ST.gpsOn?'Detener GPS':'Activar GPS'}</button>
+          <button class="btn sec" id="wazeBtn">Abrir Waze</button>
+        </div>
+        <button class="btn ok" id="paySim">Simular cobro de reservas</button>
+      </div>
+      <div class="panel">
+        <h2>Últimas reservas</h2>
+        <div id="bookList" class="listbox"></div>
+      </div>
+    `;
+    $('role').value=ST.role;
+    $('role').onchange=e=>{ST.role=e.target.value;save();};
+    const vl=$('vehList');
+    VEHS.forEach(v=>{
+      const d=document.createElement('div');d.className='item';
+      d.innerHTML='<div><strong>'+v.name+'</strong><div class="muted">'+v.type+' · '+v.city+' · $'+v.price+'/día</div></div><button class="btn sec" style="width:auto;padding:8px 12px;margin:0" data-id="'+v.id+'">Reservar</button>';
+      d.querySelector('button').onclick=()=>{
+        const days=1+Math.floor(Math.random()*3);
+        const tot=v.price*days;
+        ST.bookings.unshift({id:Date.now(),veh:v.name,days,total:tot,role:ST.role});
+        ledger('booking',tot,v.name+' ×'+days+'d');
+        save();render();
+      };
+      vl.appendChild(d);
+    });
+    const bl=$('bookList');
+    if(!ST.bookings.length)bl.innerHTML='<p class="muted">Sin reservas aún.</p>';
+    else ST.bookings.slice(0,8).forEach(b=>{
+      const d=document.createElement('div');d.className='item';
+      d.innerHTML='<div>'+b.veh+'<div class="muted">'+b.days+' día(s)</div></div><strong>$'+b.total+'</strong>';
+      bl.appendChild(d);
+    });
+    $('gpsBtn').onclick=()=>{
+      if(!navigator.geolocation){alert('Geolocalización no disponible');return;}
+      ST.gpsOn=!ST.gpsOn;save();
+      if(ST.gpsOn){
+        navigator.geolocation.getCurrentPosition(pos=>{
+          ledger('gps',0,pos.coords.latitude.toFixed(4)+','+pos.coords.longitude.toFixed(4));
+          alert('Ubicación demo: '+pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5));
+        },err=>alert('GPS: '+err.message),{enableHighAccuracy:true,timeout:8000});
+      }
+      render();
+    };
+    $('wazeBtn').onclick=()=>{
+      if(!navigator.geolocation){window.open('https://waze.com/ul','_blank');return;}
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const url='https://waze.com/ul?ll='+pos.coords.latitude+','+pos.coords.longitude+'&navigate=yes';
+        window.open(url,'_blank');
+      },()=>window.open('https://waze.com/ul','_blank'));
+    };
+    $('paySim').onclick=()=>{
+      if(!ST.bookings.length){alert('No hay reservas');return;}
+      const t=ST.bookings.reduce((s,b)=>s+(b.total||0),0);
+      ledger('payment',t,'Cobro simulado total');
+      alert('Cobro simulado: $'+t+' (solo localStorage)');
+      render();
+    };
+  }
+  else if(ST.v==='games'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>Juegos demo del hub</h2>
+        <p class="muted">Prototipos HTML offline. IP original o genérica. No son productos comerciales terminados.</p>
+        <div class="card" style="margin-bottom:8px">
+          <strong>Saga Marca de Ceniza</strong>
+          <div class="sub">Fantasía oscura · capítulos · combate por turnos · plata y marcas</div>
+          <button class="btn sec" id="playSaga" style="margin-top:8px">Abrir minijuego local</button>
+        </div>
+        <div class="card" style="margin-bottom:8px">
+          <strong>Nordic / Cowboy refs</strong>
+          <div class="sub">Referencias de temas pedidos en chats (bosque nórdico, batallas, 5D conceptual)</div>
+          <div class="muted" style="margin-top:6px">Los APKs temáticos previos viven como módulos separados. Aquí solo el hub.</div>
+        </div>
+      </div>
+      <div class="panel" id="gamePanel" style="display:none">
+        <h2>Marca de Ceniza · minijuego</h2>
+        <div class="grid3">
+          <div class="metric"><strong id="hp">20</strong><span>HP</span></div>
+          <div class="metric"><strong id="silver">0</strong><span>Plata</span></div>
+          <div class="metric"><strong id="marks">0</strong><span>Marcas</span></div>
+        </div>
+        <p class="muted" id="glog">Entras en el claro de ceniza. Un rival se acerca.</p>
+        <div class="row">
+          <button class="btn" id="hit">Atacar</button>
+          <button class="btn sec" id="flee">Retirarse</button>
+        </div>
+      </div>
+    `;
+    let G={hp:20,silver:0,marks:0,foe:12};
+    const log=t=>{const el=$('glog');if(el)el.textContent=t;};
+    $('playSaga').onclick=()=>{
+      $('gamePanel').style.display='block';
+      G={hp:20,silver:ST.ledger.filter(x=>x.type==='game').length,marks:0,foe:10+Math.floor(Math.random()*8)};
+      $('hp').textContent=G.hp;$('silver').textContent=G.silver;$('marks').textContent=G.marks;
+      log('Rival con '+G.foe+' HP. Elige.');
+    };
+    $('hit').onclick=()=>{
+      const dmg=2+Math.floor(Math.random()*5);
+      G.foe-=dmg;
+      const back=1+Math.floor(Math.random()*4);
+      G.hp-=back;
+      if(G.hp<0)G.hp=0;
+      $('hp').textContent=G.hp;$('marks').textContent=++G.marks;
+      if(G.foe<=0){
+        G.silver+=5; $('silver').textContent=G.silver;
+        ledger('game',5,'Victoria en Marca de Ceniza');
+        log('Victoria. +5 plata. Nuevo rival se acerca.');
+        G.foe=10+Math.floor(Math.random()*10);
+      }else if(G.hp<=0){
+        log('Has caído. Reinicia el minijuego.');
+      }else log('Golpeas por '+dmg+'. Te devuelven '+back+'. Rival: '+G.foe+' HP');
+    };
+    $('flee').onclick=()=>log('Te retiras al borde del claro. El hub sigue disponible.');
+  }
+  else if(ST.v==='comms'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>Comunicaciones y social</h2>
+        <p class="muted">Launchers a sitios oficiales. No hay scraping ni cuentas integradas.</p>
+        <div class="grid" id="socGrid"></div>
+      </div>
+      <div class="panel">
+        <h2>PTT digital (simulado)</h2>
+        <p class="muted">Solo feedback local. No transmite RF ni se conecta a Motorola/Midland reales.</p>
+        <button class="btn warn" id="ptt">Mantener para hablar (sim)</button>
+        <div class="muted" id="pttLog">Canal demo · listo</div>
+      </div>
+      <div class="panel">
+        <h2>Mensajería local</h2>
+        <div class="chat" id="mchat"></div>
+        <div class="row">
+          <input id="mmsg" placeholder="Mensaje local...">
+          <button class="btn sec" id="msend" style="width:auto;padding:11px 14px">Enviar</button>
+        </div>
+      </div>
+    `;
+    const sg=$('socGrid');
+    SOCIAL.forEach(s=>{
+      const c=document.createElement('div');c.className='card';
+      c.innerHTML='<strong>'+s.n+'</strong><div class="sub">Abrir en navegador</div>';
+      c.onclick=()=>window.open(s.u,'_blank');
+      sg.appendChild(c);
+    });
+    const ptt=$('ptt'), pl=$('pttLog');
+    ptt.ontouchstart=ptt.onmousedown=e=>{e.preventDefault();pl.textContent='TX · Canal 7 · (simulado)';ptt.style.opacity='0.7';};
+    ptt.ontouchend=ptt.onmouseup=()=>{pl.textContent='Canal demo · listo';ptt.style.opacity='1';};
+    const box=$('mchat');
+    function drawM(){
+      box.innerHTML='';
+      (ST.chat||[]).slice(-12).forEach(c=>{
+        const b=document.createElement('div');b.className='bubble '+(c.who||'user');
+        b.textContent=c.text;box.appendChild(b);
+      });
+      box.scrollTop=box.scrollHeight;
+    }
+    drawM();
+    $('msend').onclick=()=>{
+      const t=$('mmsg').value.trim();if(!t)return;
+      ST.chat=ST.chat||[];ST.chat.push({who:'user',text:t});
+      ST.chat.push({who:'ai',text:'Recibido en hub local · '+new Date().toLocaleTimeString()});
+      $('mmsg').value='';save();drawM();
+    };
+  }
+  else if(ST.v==='ai'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>ORION · asistente local</h2>
+        <p class="muted">Respuestas por reglas en el dispositivo. No llama APIs de OpenAI/Claude/Copilot.</p>
+        <div class="chat" id="achat"></div>
+        <input id="amsg" placeholder="Pregunta sobre Mobility, APK, pagos, límites...">
+        <button class="btn" id="asend">Enviar a ORION local</button>
+      </div>
+    `;
+    const box=$('achat');
+    function draw(){
+      box.innerHTML='';
+      (ST.chat||[]).filter(c=>c.orion).slice(-10).forEach(c=>{
+        const b=document.createElement('div');b.className='bubble '+c.who;b.textContent=c.text;box.appendChild(b);
+      });
+      box.scrollTop=box.scrollHeight;
+    }
+    draw();
+    $('asend').onclick=()=>{
+      const t=$('amsg').value.trim();if(!t)return;
+      ST.chat=ST.chat||[];
+      ST.chat.push({who:'user',text:t,orion:1});
+      ST.chat.push({who:'ai',text:aiReply(t),orion:1});
+      $('amsg').value='';save();draw();
+    };
+  }
+  else if(ST.v==='status'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>Estado honesto del APK</h2>
+        <div class="item"><span>WebView + HTML offline</span>${tag('ok')}</div>
+        <div class="item"><span>localStorage persistente</span>${tag('ok')}</div>
+        <div class="item"><span>GPS / Waze deep-link</span>${tag('sim')}</div>
+        <div class="item"><span>Pagos Stripe / SINPE</span>${tag('off')}</div>
+        <div class="item"><span>Backend FastAPI real</span>${tag('off')}</div>
+        <div class="item"><span>Wear OS nativo</span>${tag('off')}</div>
+        <div class="item"><span>RF / radios Motorola</span>${tag('off')}</div>
+        <div class="item"><span>Biometría real</span>${tag('off')}</div>
+        <div class="item"><span>Cuentas redes sociales</span>${tag('off')}</div>
+      </div>
+      <div class="panel">
+        <h2>API de referencia (no activa)</h2>
+        <div class="code">GET  /v1/health
+POST /v1/me/location
+POST /api/v1/payments
+POST /api/v1/payments/refunds
+GET  /api/v1/payments/history
+POST /api/v1/payouts
+POST /api/v1/partners
+POST /api/v1/connectors/{id}/validate</div>
+      </div>
+      <div class="panel">
+        <h2>Stack objetivo MN24</h2>
+        <p class="muted">React/TypeScript · FastAPI · PostgreSQL+PostGIS · Redis · WebSockets · Docker · PWA/Android</p>
+        <div class="warn">Este binario no incluye ese stack. Sirve como hub de demostración y especificación ejecutable en el teléfono.</div>
+        <button class="btn sec" id="wipe">Borrar datos locales del hub</button>
+      </div>
+    `;
+    $('wipe').onclick=()=>{
+      if(confirm('¿Borrar reservas, ledger y chat de este dispositivo?')){
+        localStorage.removeItem(KEY);ST=load();render();
+      }
+    };
+  }
+}
+render();
+</script>
+</body>
+</html>
