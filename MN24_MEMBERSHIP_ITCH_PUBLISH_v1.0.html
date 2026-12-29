@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<title>MN24 Membership · itch.io Publish</title>
+<style>
+:root{--bg:#0a0e1a;--card:#12182b;--line:#243049;--accent:#7c9cff;--ok:#3dd68c;--warn:#f0b429;--text:#e8eef9;--muted:#8b9bb8;--pink:#ff6b9d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,sans-serif}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{padding:16px 16px 12px;background:linear-gradient(165deg,#1a2240,#0a0e1a 80%);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:16px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:3px}
+.tabs{display:flex;gap:4px;padding:8px;overflow-x:auto;border-bottom:1px solid var(--line);background:#0d1220}
+.tabs button{flex:0 0 auto;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:11px;font-weight:700}
+.tabs button.on{border-color:var(--accent);color:var(--accent);background:#182040}
+main{flex:1;padding:14px;overflow-y:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h1{margin:0 0 6px;font-size:18px}h2{margin:0 0 8px;font-size:14px;color:var(--accent)}
+.muted{color:var(--muted);font-size:12px;line-height:1.45}
+.plan{border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;background:#0e1424;position:relative}
+.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(124,156,255,.25)}
+.plan h3{margin:0 0 4px;font-size:15px}
+.price{font-size:22px;font-weight:900;color:var(--ok);margin:6px 0}
+.price small{font-size:12px;color:var(--muted);font-weight:600}
+.feat{font-size:12px;margin:4px 0;padding-left:2px}
+.feat::before{content:"✓ ";color:var(--ok);font-weight:700}
+.tag{display:inline-block;font-size:9px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.tag.ok{border-color:var(--ok);color:var(--ok)}.tag.sim{border-color:var(--warn);color:var(--warn)}
+button.btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;margin:6px 0;background:linear-gradient(135deg,#7c9cff,#5b6fe0);color:#fff;font-size:13px}
+button.btn.sec{background:#1a2238;border:1px solid var(--line);color:var(--text);font-weight:600}
+button.btn.ok{background:linear-gradient(135deg,#3dd68c,#1faa66);color:#062}
+button.btn:disabled{opacity:.45}
+.warn{font-size:11px;color:#ffe6a8;background:#1c1608;border:1px solid #8a6a18;border-radius:8px;padding:10px;line-height:1.45;margin:10px 0}
+.okbox{font-size:11px;color:#b8f5d4;background:#0a1c14;border:1px solid #1f7a4c;border-radius:8px;padding:10px;line-height:1.45;margin:10px 0}
+.step{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:#1a2240;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:var(--accent)}
+.step .t{flex:1;font-size:12px}
+.step .t strong{display:block;margin-bottom:2px}
+.code{font-family:ui-monospace,monospace;font-size:11px;background:#0a101c;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;color:#a8b8d8}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.badge{display:inline-block;background:var(--pink);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:99px;position:absolute;top:10px;right:10px}
+footer{text-align:center;font-size:10px;color:var(--muted);padding:10px;border-top:1px solid var(--line)}
+.meter{height:8px;background:#1a2238;border-radius:99px;overflow:hidden;margin:8px 0}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">MN24 <span>MEMBERSHIP</span><small>Publicación APK · itch.io · Demo local</small></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<footer>MN24 STUDIOS IA · Membresías simuladas en el dispositivo · No cobra dinero real</footer>
+</div>
+<script>
+const KEY='mn24_membership_itch_v1';
+const PLANS=[
+  {
+    id:'free',
+    name:'Free Creator',
+    price:0,
+    period:'siempre',
+    features:[
+      'Publicar 1 juego HTML5 / APK demo en itch.io',
+      'Plantilla de página de producto',
+      'Checklist de publicación',
+      'Marca de agua MN24 opcional'
+    ]
+  },
+  {
+    id:'indie',
+    name:'Indie Publish',
+    price:9,
+    period:'/mes',
+    featured:true,
+    features:[
+      'Hasta 5 builds APK / mes (WebView o export)',
+      'Plantillas itch.io (capturas, GIFs, texto)',
+      'Sin marca de agua en builds demo',
+      'Guía de precios y tags itch.io',
+      'Soporte por chat local (ORION reglas)'
+    ]
+  },
+  {
+    id:'studio',
+    name:'Studio Orbit',
+    price:29,
+    period:'/mes',
+    features:[
+      'Builds ilimitados en este hub (local)',
+      'Pack multiplataforma: HTML + APK + README',
+      'Plantillas de membresía para tus jugadores',
+      'Checklist QA + privacidad (sideload / store)',
+      'Prioridad en roadmap MN24 (manual)'
+    ]
+  }
+];
+let ST=load();
+function load(){
+  try{
+    return Object.assign({tab:'plans',plan:'free',unlocked:[],projects:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+  }catch(e){return {tab:'plans',plan:'free',unlocked:[],projects:[]};}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(ST));}
+function $(id){return document.getElementById(id);}
+function tabs(){
+  const items=[['plans','Planes'],['itch','itch.io'],['apk','APK'],['member','Mi plan'],['legal','Legal']];
+  const el=$('tabs');el.innerHTML='';
+  items.forEach(([id,label])=>{
+    const b=document.createElement('button');
+    b.textContent=label;if(ST.tab===id)b.className='on';
+    b.onclick=()=>{ST.tab=id;save();render();};
+    el.appendChild(b);
+  });
+}
+function activatePlan(id){
+  ST.plan=id;
+  if(!ST.unlocked.includes(id))ST.unlocked.push(id);
+  save();
+  alert('Plan «'+id+'» activado en este dispositivo (simulado). No se ha cobrado dinero.');
+  render();
+}
+function render(){
+  tabs();
+  const m=$('main');
+  if(ST.tab==='plans'){
+    m.innerHTML='<div class="panel"><h1>Membresías para publicar</h1><p class="muted">Diseñadas para creadores que empaquetan juegos/apps HTML como APK y los suben a itch.io. En esta app el desbloqueo es <strong>local y simulado</strong>.</p></div>';
+    PLANS.forEach(p=>{
+      const div=document.createElement('div');
+      div.className='plan'+(p.featured?' featured':'');
+      div.innerHTML=(p.featured?'<span class="badge">RECOMENDADO</span>':'')+
+        '<h3>'+p.name+'</h3>'+
+        '<div class="price">'+(p.price===0?'Gratis':'$'+p.price)+'<small>'+p.period+'</small></div>'+
+        p.features.map(f=>'<div class="feat">'+f+'</div>').join('')+
+        '<button class="btn '+(ST.plan===p.id?'ok':'')+'" data-id="'+p.id+'">'+(ST.plan===p.id?'Plan activo':'Activar en este dispositivo')+'</button>';
+      div.querySelector('button').onclick=()=>activatePlan(p.id);
+      m.appendChild(div);
+    });
+    m.innerHTML+=`<div class="warn"><strong>Importante:</strong> itch.io cobra sus propias comisiones (normalmente ~10% en ventas). Esta membresía MN24 no sustituye la cuenta de itch.io ni procesa pagos. Para cobrar de verdad necesitas Stripe/PayPal/itch payments y cumplir impuestos de tu país.</div>`;
+  }
+  else if(ST.tab==='itch'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>Publicar en itch.io</h2>
+        <p class="muted">Pasos reales para subir un juego HTML5 o un APK (sideload / Android).</p>
+        <div class="step"><div class="n">1</div><div class="t"><strong>Cuenta</strong>Crea cuenta en itch.io y verifica el correo.</div></div>
+        <div class="step"><div class="n">2</div><div class="t"><strong>Create new project</strong>Dashboard → Create new project. Tipo: Game.</div></div>
+        <div class="step"><div class="n">3</div><div class="t"><strong>Clasificación</strong>HTML (navegador) y/o Android. Marca “This file will be played in the browser” solo si subes .html o .zip web.</div></div>
+        <div class="step"><div class="n">4</div><div class="t"><strong>Archivos</strong>Sube el .html empaquetado en .zip, o el .apk. Para APK indica “Android” y versión mínima.</div></div>
+        <div class="step"><div class="n">5</div><div class="t"><strong>Precio</strong>Free, paid, o “name your own price”. Las membresías de jugadores se configuran en itch con goals o bundles.</div></div>
+        <div class="step"><div class="n">6</div><div class="t"><strong>Página</strong>Portada 630×500 o más, 3–6 capturas, GIF o vídeo corto, descripción clara y controles.</div></div>
+        <div class="step"><div class="n">7</div><div class="t"><strong>Publicar</strong>Save → View page → Publish. Opcional: Community / Devlog.</div></div>
+      </div>
+      <div class="panel">
+        <h2>Tags sugeridos (carreras / MN24)</h2>
+        <div class="code">racing, motorcycle, html5, mobile, android, apk, indie, ai-opponent, singleplayer, 3d-ish, pseudo-3d</div>
+      </div>
+      <div class="panel">
+        <h2>Membresías de jugadores en itch</h2>
+        <p class="muted">itch.io permite “paid unlocks”, bundles y páginas de tip. No confundir con la membresía MN24 Creator de esta app.</p>
+        <div class="feat">Nivel Fan — tip / acceso anticipado a demos</div>
+        <div class="feat">Nivel Supporter — builds APK + OST / wallpapers</div>
+        <div class="feat">Nivel Studio Friend — crédito en pantallas + canal privado</div>
+      </div>
+    `;
+  }
+  else if(ST.tab==='apk'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>APK listo para itch</h2>
+        <p class="muted">Checklist antes de subir un APK generado desde HTML/WebView (como los de MN24).</p>
+        <div class="feat">Probar en al menos 2 móviles Android (sideload)</div>
+        <div class="feat">Orientación y controles táctiles funcionando</div>
+        <div class="feat">Sin claves API ni datos personales embebidos</div>
+        <div class="feat">Pantalla de menú + créditos + versión visible</div>
+        <div class="feat">README o página itch con requisitos (Android 6+ típico)</div>
+        <div class="feat">Aviso: instalación fuera de Play Store (origen desconocido)</div>
+      </div>
+      <div class="panel">
+        <h2>Empaquetado típico</h2>
+        <div class="code">1. Juego HTML5 completo (un solo index.html o zip)
+2. WebView APK (Capacitor / wrapper) firmado debug o release
+3. Subir a itch: archivo .apk + capturas
+4. Texto: “Sideload APK — no es de Google Play”</div>
+      </div>
+      <div class="panel">
+        <h2>Límites del plan actual</h2>
+        <p class="muted">Plan activo: <strong>${ST.plan}</strong></p>
+        <div class="meter"><span style="width:${ST.plan==='free'?20:ST.plan==='indie'?55:100}%"></span></div>
+        <p class="muted">${ST.plan==='free'?'1 proyecto demo recomendado.':ST.plan==='indie'?'Hasta 5 builds/mes (conteo manual/local).':'Builds locales sin límite en este hub.'}</p>
+        <button class="btn sec" id="logBuild">Registrar build local</button>
+        <div id="buildLog" class="muted" style="margin-top:8px"></div>
+      </div>
+    `;
+    $('logBuild').onclick=()=>{
+      const name=prompt('Nombre del build (ej. AI Motor Racing v1.0)','MN24 AI Motor Racing');
+      if(!name)return;
+      ST.projects=ST.projects||[];
+      ST.projects.unshift({name,t:Date.now(),plan:ST.plan});
+      if(ST.projects.length>20)ST.projects.length=20;
+      save();render();
+    };
+    const bl=$('buildLog');
+    if(ST.projects&&ST.projects.length){
+      bl.innerHTML=ST.projects.slice(0,8).map(p=>'<div class="feat">'+p.name+' · '+new Date(p.t).toLocaleString()+'</div>').join('');
+    }else bl.textContent='Ningún build registrado aún.';
+  }
+  else if(ST.tab==='member'){
+    const plan=PLANS.find(p=>p.id===ST.plan)||PLANS[0];
+    m.innerHTML=`
+      <div class="panel">
+        <h2>Mi plan</h2>
+        <h1>${plan.name}</h1>
+        <div class="price">${plan.price===0?'Gratis':'$'+plan.price}<small>${plan.period}</small></div>
+        <p class="muted">Estado: <span class="tag ok">ACTIVO (local)</span></p>
+        <div class="okbox">Este desbloqueo vive solo en el almacenamiento del teléfono/navegador. No hay suscripción real ni renovación automática.</div>
+      </div>
+      <div class="panel">
+        <h2>Beneficios de tu plan</h2>
+        ${plan.features.map(f=>'<div class="feat">'+f+'</div>').join('')}
+      </div>
+      <div class="panel">
+        <h2>Cambiar plan</h2>
+        <div class="row">
+          <button class="btn sec" data-p="free">Free</button>
+          <button class="btn sec" data-p="indie">Indie</button>
+          <button class="btn sec" data-p="studio">Studio</button>
+        </div>
+      </div>
+    `;
+    m.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>activatePlan(b.getAttribute('data-p')));
+  }
+  else if(ST.tab==='legal'){
+    m.innerHTML=`
+      <div class="panel">
+        <h2>Legal y honestidad</h2>
+        <p class="muted">Lee esto antes de publicar o cobrar.</p>
+        <div class="feat">Esta app no procesa pagos ni almacena tarjetas</div>
+        <div class="feat">itch.io tiene sus propios Términos y política de reembolsos</div>
+        <div class="feat">Los APK sideload no pasan por Google Play Protect como apps de la tienda</div>
+        <div class="feat">No uses marcas/IP ajenas (Witcher, etc.) sin licencia</div>
+        <div class="feat">Declara impuestos sobre ventas digitales según tu país</div>
+        <div class="feat">Si añades analítica o cuentas, publica política de privacidad</div>
+      </div>
+      <div class="warn">MN24 STUDIOS IA / este hub es un kit de demostración. Activar un plan aquí no crea una factura ni un contrato. Para membresías reales de creadores necesitas pasarela de pago + backend + soporte humano.</div>
+    `;
+  }
+}
+render();
+</script>
+</body>
+</html>
